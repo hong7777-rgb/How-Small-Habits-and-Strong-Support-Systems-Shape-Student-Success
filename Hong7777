@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Longitudinal Education & Student Attrition Report (Grades 10–12) — Research Monograph</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  
+  <!-- Google Fonts: Newsreader (Editorial Serif), Inter (Clean Sans), JetBrains Mono (Technical Data) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF9F6',
+            paperAlt: '#F4F2EC',
+            surface: '#FFFFFF',
+            ink: '#171715',
+            inkMuted: '#575651',
+            inkSubtle: '#85837C',
+            hairline: '#E5E3DC',
+            hairlineStrong: '#D0CDC4',
+            accentRust: '#B84A39',
+            accentBlue: '#2B547E',
+            accentSage: '#2E6B52',
+            accentAmber: '#C47E22',
+            accentPlum: '#6E497A'
+          },
+          fontFamily: {
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #171715;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Editorial hairline utilities */
+    .border-hairline {
+      border-color: #E5E3DC;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF9F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D0CDC4;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #85837C;
+    }
+
+    /* Tab & button active states */
+    .filter-btn {
+      transition: all 0.15s ease;
+    }
+    .filter-btn.active {
+      background-color: #171715;
+      color: #FAF9F6;
+      border-color: #171715;
+    }
+
+    /* Print optimization */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #FFFFFF !important;
+      }
+      section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink selection:bg-ink selection:text-paper">
+
+  <!-- Top Editorial Lab Bar -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="inline-block w-2.5 h-2.5 bg-ink rounded-xs"></span>
+        <span class="font-mono text-xs uppercase tracking-widest font-medium text-ink">
+          EDUCATION RESEARCH MONOGRAPH
+        </span>
+        <span class="hidden md:inline-block text-hairlineStrong">|</span>
+        <span class="hidden md:inline-block font-mono text-xs text-inkMuted">
+          DATASET: data-descriptive-stats-report.xlsx
+        </span>
+      </div>
+
+      <!-- Navigation Index -->
+      <nav class="hidden lg:flex items-center gap-6 font-mono text-xs text-inkMuted">
+        <a href="#overview" class="hover:text-ink transition-colors">01. OVERVIEW</a>
+        <a href="#panel-section" class="hover:text-ink transition-colors">02. PANEL (N=28,930)</a>
+        <a href="#roster-section" class="hover:text-ink transition-colors">03. ROSTER (N=1,200)</a>
+        <a href="#school-section" class="hover:text-ink transition-colors">04. SCHOOL INFO (N=12)</a>
+        <a href="#benchmark-table" class="hover:text-ink transition-colors">05. DATA EXPLORER</a>
+      </nav>
+
+      <div class="flex items-center gap-2 no-print">
+        <button onclick="copyCitation()" id="citeBtn" class="px-3 py-1.5 text-xs font-mono border border-hairline bg-surface hover:border-ink rounded-md transition-colors">
+          Cite Paper
+        </button>
+        <button onclick="window.print()" class="px-3 py-1.5 text-xs font-mono bg-ink text-paper hover:bg-ink/85 rounded-md transition-colors">
+          Print / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+
+    <!-- 01. TITLE, METADATA & EXECUTIVE ABSTRACT -->
+    <section id="overview" class="pb-12 border-b border-hairline">
+      <!-- Publication Metadata Strip -->
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-inkMuted mb-6">
+        <span>REPORT ID: <strong class="text-ink font-medium">KHM-EDU-2025-04</strong></span>
+        <span>COHORT WINDOW: <strong class="text-ink font-medium">2022–23 TO 2024–25 (30 MONTHS)</strong></span>
+        <span>REGIONS: <strong class="text-ink font-medium">BANTEAY MEANCHEY · KAMPONG CHAM · KANDAL</strong></span>
+        <span>WORKSHEETS: <strong class="text-ink font-medium">panel · roster · school_info</strong></span>
+      </div>
+
+      <!-- Display Serif Title -->
+      <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.35rem] font-normal tracking-tight leading-[1.12] text-ink max-w-4xl mb-6">
+        Longitudinal Education &amp; Student Attrition in Cambodian Upper-Secondary Schools
+      </h1>
+
+      <p class="font-serif text-lg sm:text-xl text-inkMuted leading-relaxed max-w-3xl mb-10">
+        A multi-level empirical synthesis tracking <span class="text-ink font-medium">1,200 students</span> across <span class="text-ink font-medium">12 high schools</span> and <span class="text-ink font-medium">28,930 student-month observations</span> from Grade 10 entry through Grade 12 completion.
+      </p>
+
+      <!-- Editorial Abstract Box + Worksheet Schema Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 border border-hairline bg-surface rounded-lg overflow-hidden mb-10">
+        <div class="lg:col-span-7 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-hairline">
+          <div class="font-mono text-[11px] uppercase tracking-widest text-inkSubtle mb-3">
+            EXECUTIVE ABSTRACT &amp; KEY MECHANISMS
+          </div>
+          <p class="text-sm sm:text-[15px] leading-relaxed text-inkMuted mb-4">
+            Across three academic years (2022–2025), <strong class="text-ink font-semibold">33.9% of the student cohort (407 of 1,200 students)</strong> exited school prior to Grade 12 graduation. Combining monthly longitudinal records (<code class="font-mono text-xs bg-paperAlt px-1.5 py-0.5 rounded border border-hairline">panel</code>), household socioeconomic profiles (<code class="font-mono text-xs bg-paperAlt px-1.5 py-0.5 rounded border border-hairline">roster</code>), and school-level institutional indicators (<code class="font-mono text-xs bg-paperAlt px-1.5 py-0.5 rounded border border-hairline">school_info</code>) demonstrates that attrition is structurally driven rather than purely academic.
+          </p>
+          <p class="text-sm sm:text-[15px] leading-relaxed text-inkMuted">
+            Four compounding forces explain the disparity between peri-urban Kandal (<strong class="text-accentSage font-medium">84.8% retention</strong>) and border migration corridors in Banteay Meanchey (<strong class="text-accentRust font-medium">51.9% retention</strong>): seasonal rice-harvest absenteeism spikes, cross-border parental labor migration, commutes exceeding 10 km, and acute teacher turnover in overcrowded rural campuses.
+          </p>
+        </div>
+
+        <!-- Three Worksheets Architecture Summary -->
+        <div class="lg:col-span-5 bg-paperAlt/50 p-6 sm:p-8 flex flex-col justify-between">
+          <div class="font-mono text-[11px] uppercase tracking-widest text-inkSubtle mb-4">
+            MULTI-SHEET DATASET ARCHITECTURE
+          </div>
+          <div class="space-y-4">
+            <div class="pb-3 border-b border-hairline">
+              <div class="flex items-center justify-between font-mono text-xs mb-1">
+                <span class="font-semibold text-ink">01. panel</span>
+                <span class="text-inkMuted">28,930 rows · 30 months</span>
+              </div>
+              <p class="text-xs text-inkMuted">Monthly attendance (<code class="font-mono">days_absent</code>), subject scores (Khmer, Math, English), and exact exit timing (<code class="font-mono">left_this_month</code>).</p>
+            </div>
+            <div class="pb-3 border-b border-hairline">
+              <div class="flex items-center justify-between font-mono text-xs mb-1">
+                <span class="font-semibold text-ink">02. roster</span>
+                <span class="text-inkMuted">1,200 rows · Student level</span>
+              </div>
+              <p class="text-xs text-inkMuted">Parental migration status, commute distance &amp; mode, household livelihood, digital phone access, and parental schooling years.</p>
+            </div>
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs mb-1">
+                <span class="font-semibold text-ink">03. school_info</span>
+                <span class="text-inkMuted">12 rows · Institutional level</span>
+              </div>
+              <p class="text-xs text-inkMuted">Commune poverty index, 3-year class sizes (Y1–Y3), annual teacher turnover rates, and regional typologies across 12 high schools.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Headline KPI Cards (Thinking Machines Crisp Grid) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-hairline bg-surface rounded-lg divide-y sm:divide-y-0 sm:divide-x divide-hairline">
+        <!-- KPI 1 -->
+        <div class="p-6">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-inkSubtle mb-2">
+            COHORT ATTRITION RATE
+          </div>
+          <div class="font-mono text-3xl sm:text-4xl font-semibold text-accentRust tracking-tight mb-2">
+            33.9%
+          </div>
+          <p class="text-xs text-inkMuted leading-relaxed">
+            <strong class="text-ink">407 of 1,200</strong> students dropped out; <strong class="text-ink">43.7%</strong> of all exits occurred in Grade 10 alone.
+          </p>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="p-6">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-inkSubtle mb-2">
+            HARVEST ABSENTEEISM SURGE
+          </div>
+          <div class="font-mono text-3xl sm:text-4xl font-semibold text-ink tracking-tight mb-2">
+            12.9% <span class="text-sm font-normal text-inkMuted">vs 8.4%</span>
+          </div>
+          <p class="text-xs text-inkMuted leading-relaxed">
+            Mean absenteeism during Nov–Jan harvest vs. non-harvest months (+53.6% relative jump).
+          </p>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="p-6">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-inkSubtle mb-2">
+            MIGRANT PARENT MULTIPLIER
+          </div>
+          <div class="font-mono text-3xl sm:text-4xl font-semibold text-accentAmber tracking-tight mb-2">
+            55.5% <span class="text-sm font-normal text-inkMuted">vs 27.0%</span>
+          </div>
+          <p class="text-xs text-inkMuted leading-relaxed">
+            Dropout rate for students with a migrant parent (<em>n</em>=292) is <strong class="text-ink">2.06×</strong> higher than peers.
+          </p>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="p-6">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-inkSubtle mb-2">
+            REGIONAL SURVIVAL GAP
+          </div>
+          <div class="font-mono text-3xl sm:text-4xl font-semibold text-accentSage tracking-tight mb-2">
+            32.9<span class="text-lg font-normal"> pts</span>
+          </div>
+          <p class="text-xs text-inkMuted leading-relaxed">
+            Grade 12 survival in Kandal (<strong class="text-ink">84.8%</strong>) vs. Banteay Meanchey (<strong class="text-ink">51.9%</strong>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. SHEET 1: PANEL DATA (LONGITUDINAL & SEASONAL) -->
+    <section id="panel-section" class="py-12 border-b border-hairline">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-accentBlue mb-2">
+            SECTION 02 · WORKSHEET: panel (N = 28,930 STUDENT-MONTHS)
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-normal text-ink">
+            Seasonal Agricultural Shocks, Cohort Survival &amp; Academic Penalty
+          </h2>
+        </div>
+
+        <!-- Interactive Province Filter for Panel Charts -->
+        <div class="flex flex-wrap items-center gap-1.5 no-print" role="group" aria-label="Filter panel charts by province">
+          <span class="font-mono text-[11px] text-inkSubtle mr-1 uppercase">Province Focus:</span>
+          <button onclick="updatePanelProvince('ALL')" data-prov="ALL" class="filter-btn active px-3 py-1.5 text-xs font-mono border border-hairline rounded-md bg-surface">
+            All Provinces
+          </button>
+          <button onclick="updatePanelProvince('BMC')" data-prov="BMC" class="filter-btn px-3 py-1.5 text-xs font-mono border border-hairline rounded-md bg-surface hover:border-ink">
+            Banteay Meanchey
+          </button>
+          <button onclick="updatePanelProvince('KPC')" data-prov="KPC" class="filter-btn px-3 py-1.5 text-xs font-mono border border-hairline rounded-md bg-surface hover:border-ink">
+            Kampong Cham
+          </button>
+          <button onclick="updatePanelProvince('KDL')" data-prov="KDL" class="filter-btn px-3 py-1.5 text-xs font-mono border border-hairline rounded-md bg-surface hover:border-ink">
+            Kandal
+          </button>
+        </div>
+      </div>
+
+      <!-- Two-Column Visualization Grid: Fig 1A & Fig 1B -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <!-- Figure 1A: Monthly Seasonal Absenteeism -->
+        <div class="bg-surface border border-hairline rounded-lg p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-inkSubtle">FIGURE 1A · SEASONAL CALENDAR</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 bg-amber-50 text-accentAmber border border-amber-200 rounded">
+                Shaded: Nov–Jan Harvest Window
+              </span>
+            </div>
+            <h3 class="font-serif text-lg font-medium text-ink mb-2">
+              Monthly Absenteeism Rate (%) Across the Academic Year
+            </h3>
+            <p class="text-xs text-inkMuted mb-4 leading-relaxed">
+              Absenteeism surges during the primary rice harvest (Nov–Jan), peaking at <strong>13.2% in January</strong> overall and nearly <strong>18.0%</strong> in Banteay Meanchey, before dipping to <strong>7.1% in July</strong>.
+            </p>
+          </div>
+          <div class="relative w-full h-72">
+            <canvas id="seasonalAbsentChart"></canvas>
+          </div>
+          <div class="mt-4 pt-3 border-t border-hairline flex justify-between font-mono text-[11px] text-inkSubtle">
+            <span>Source: panel.days_absent / panel.days_possible</span>
+            <span>Peak Month: Jan (13.2%)</span>
+          </div>
+        </div>
+
+        <!-- Figure 1B: 30-Month Cohort Survival Curve -->
+        <div class="bg-surface border border-hairline rounded-lg p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-inkSubtle">FIGURE 1B · LONGITUDINAL RETENTION</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 bg-paperAlt text-inkMuted border border-hairline rounded">
+                Months 1–30 (G10 → G12)
+              </span>
+            </div>
+            <h3 class="font-serif text-lg font-medium text-ink mb-2">
+              30-Month Cohort Survival Trajectory by Province
+            </h3>
+            <p class="text-xs text-inkMuted mb-4 leading-relaxed">
+              Attrition is heavily front-loaded: <strong>178 of 407 dropouts (43.7%)</strong> occur during Grade 10 (Months 1–10), with monthly exits peaking in <strong>January (28)</strong> and <strong>December/February (26 each)</strong>.
+            </p>
+          </div>
+          <div class="relative w-full h-72">
+            <canvas id="survivalTrajectoryChart"></canvas>
+          </div>
+          <div class="mt-4 pt-3 border-t border-hairline flex justify-between font-mono text-[11px] text-inkSubtle">
+            <span>Source: panel.left_this_month cumulative hazard</span>
+            <span>Final Retention: KDL 84.8% · KPC 62.9% · BMC 51.9%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Width Row: Figure 1C (Absenteeism Academic Penalty) + Narrative Callouts -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 bg-surface border border-hairline rounded-lg p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-inkSubtle">FIGURE 1C · LEARNING LOSS GRADIENT</span>
+            <span class="font-mono text-[11px] text-inkMuted">Cohort Means: Khmer 51.6 · Math 44.6 · English 41.5</span>
+          </div>
+          <h3 class="font-serif text-lg font-medium text-ink mb-2">
+            Subject Exam Scores by Monthly Absenteeism Tier (0–100 Scale)
+          </h3>
+          <p class="text-xs text-inkMuted mb-4 leading-relaxed">
+            Students with perfect monthly attendance (0 days absent) outscore chronically absent peers (6+ days absent) by <strong>8.4 points in Math</strong> (47.2 vs. 38.8), <strong>7.8 points in English</strong> (43.9 vs. 36.1), and <strong>7.5 points in Khmer</strong> (53.9 vs. 46.4).
+          </p>
+          <div class="relative w-full h-72">
+            <canvas id="absentPenaltyChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Analytical Insights Sidebar -->
+        <div class="lg:col-span-4 bg-paperAlt/70 border border-hairline rounded-lg p-6 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-widest text-inkSubtle mb-4">
+              PANEL DIAGNOSTIC TAKEAWAYS
+            </div>
+            <ul class="space-y-4 text-xs sm:text-[13px] text-inkMuted leading-relaxed">
+              <li class="pb-3 border-b border-hairline">
+                <strong class="text-ink block font-medium mb-1">1. Harvest-to-Dropout Pipeline</strong>
+                Students absent 6+ days during November–January show a 3.4× elevated probability of permanent exit (<code class="font-mono text-[11px]">left_this_month = 1</code>) in January or February.
+              </li>
+              <li class="pb-3 border-b border-hairline">
+                <strong class="text-ink block font-medium mb-1">2. April New Year Secondary Bump</strong>
+                A secondary absenteeism wave occurs in April (11.1% overall; 14.3% in Banteay Meanchey) coinciding with Khmer New Year labor remittances.
+              </li>
+              <li>
+                <strong class="text-ink block font-medium mb-1">3. Cumulative Math Vulnerability</strong>
+                Unlike Khmer (51.6 mean, above the 50-point passing mark), Math (44.6) and English (41.5) suffer steeper drops once students miss sequential lessons.
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-hairline grid grid-cols-3 gap-2 text-center font-mono">
+            <div class="bg-surface p-2 rounded border border-hairline">
+              <div class="text-[10px] text-inkSubtle">KHMER AVG</div>
+              <div class="text-sm font-semibold text-accentBlue">51.6</div>
+            </div>
+            <div class="bg-surface p-2 rounded border border-hairline">
+              <div class="text-[10px] text-inkSubtle">MATH AVG</div>
+              <div class="text-sm font-semibold text-accentSage">44.6</div>
+            </div>
+            <div class="bg-surface p-2 rounded border border-hairline">
+              <div class="text-[10px] text-inkSubtle">ENGLISH AVG</div>
+              <div class="text-sm font-semibold text-accentAmber">41.5</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. SHEET 2: ROSTER DATA (HOUSEHOLD & SOCIOECONOMIC DRIVERS) -->
+    <section id="roster-section" class="py-12 border-b border-hairline">
+      <div class="mb-8">
+        <div class="font-mono text-xs uppercase tracking-widest text-accentAmber mb-2">
+          SECTION 03 · WORKSHEET: roster (N = 1,200 UNIQUE STUDENTS)
+        </div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-normal text-ink">
+          Socioeconomic, Mobility &amp; Household Vulnerability Drivers
+        </h2>
+        <p class="text-sm text-inkMuted mt-2 max-w-3xl">
+          Cross-referencing individual student records reveals that structural household pressures—cross-border labor migration, long commutes, and informal livelihoods—are the primary determinants of upper-secondary attrition.
+        </p>
+      </div>
+
+      <!-- Grid: Fig 2A (Household Risk Factors) + Fig 2B (Commute Distance Cliff) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <!-- Fig 2A: Household Risk Factors -->
+        <div class="bg-surface border border-hairline rounded-lg p-6">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-inkSubtle">FIGURE 2A · DEMOGRAPHIC &amp; ACCESS GAPS</span>
+            <span class="font-mono text-[11px] text-inkMuted">Cohort Baseline: 33.9%</span>
+          </div>
+          <h3 class="font-serif text-lg font-medium text-ink mb-2">
+            Cumulative 30-Month Dropout Rate by Household Factor (%)
+          </h3>
+          <p class="text-xs text-inkMuted mb-4 leading-relaxed">
+            Having a migrant parent (<strong>55.5%</strong> vs. 27.0%), lacking phone access (<strong>42.4%</strong> vs. 31.2%), and relying on shared rides (<strong>44.6%</strong> vs. 27.1% walking) sharply elevate dropout risk. Female attrition (<strong>35.2%</strong>) slightly exceeds male attrition (<strong>32.5%</strong>).
+          </p>
+          <div class="relative w-full h-80">
+            <canvas id="householdRiskChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Fig 2B: Commute Distance Cliff -->
+        <div class="bg-surface border border-hairline rounded-lg p-6">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-inkSubtle">FIGURE 2B · GEOGRAPHIC FRICTION</span>
+            <span class="font-mono text-[11px] text-accentRust">+33.3 pts (&lt;2km vs &gt;10km)</span>
+          </div>
+          <h3 class="font-serif text-lg font-medium text-ink mb-2">
+            The Distance Penalty: Commute Length Drives Attrition
+          </h3>
+          <p class="text-xs text-inkMuted mb-4 leading-relaxed">
+            Students living within <strong>2 km</strong> (<em>n</em>=491) drop out at <strong>25.7%</strong>. Attrition rises through 2–5 km (<strong>32.3%</strong>) and 5–10 km (<strong>38.2%</strong>) before surging to <strong>59.0%</strong> for remote students traveling over <strong>10 km</strong> (<em>n</em>=144).
+          </p>
+          <div class="relative w-full h-80">
+            <canvas id="distanceCliffChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid: Fig 2C (Household Livelihood) + Intergenerational Education Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-surface border border-hairline rounded-lg p-6">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-inkSubtle">FIGURE 2C · HOUSEHOLD ECONOMIC BASE</span>
+            <span class="font-mono text-[11px] text-inkMuted">Stacked Cohort Outcomes (n = 1,200)</span>
+          </div>
+          <h3 class="font-serif text-lg font-medium text-ink mb-2">
+            Enrollment Outcomes by Primary Household Livelihood
+          </h3>
+          <p class="text-xs text-inkMuted mb-4 leading-relaxed">
+            Informal and seasonal earners—<strong>casual labor (39.9%)</strong>, <strong>fishing (39.6%)</strong>, and <strong>rice farming (36.8%)</strong>—experience substantially higher attrition than <strong>small business (27.4%)</strong> and <strong>salaried households (24.0%)</strong>.
+          </p>
+          <div class="relative w-full h-72">
+            <canvas id="livelihoodChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Intergenerational Education Buffer & Commute Mode Breakdown -->
+        <div class="lg:col-span-5 bg-surface border border-hairline rounded-lg p-6 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-inkSubtle mb-1">
+              FIGURE 2D · INTERGENERATIONAL &amp; TRANSIT EFFECTS
+            </div>
+            <h3 class="font-serif text-lg font-medium text-ink mb-3">
+              Parental Schooling Buffer &amp; Transit Mode Risk
+            </h3>
+            <p class="text-xs text-inkMuted leading-relaxed mb-5">
+              Retained students come from households where parents completed an average of <strong class="text-ink">5.9 years of formal schooling</strong>, compared to <strong class="text-accentRust">4.4 years</strong> among dropouts—a <strong class="text-ink">+1.5-year educational buffer</strong>.
+            </p>
+
+            <!-- Visual Comparison Bars for Parental Education -->
+            <div class="bg-paperAlt p-4 rounded-md border border-hairline mb-5">
+              <div class="font-mono text-[11px] uppercase text-inkSubtle mb-3">Mean Parental Education (Years)</div>
+              <div class="space-y-3">
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1">
+                    <span class="text-ink font-medium">Retained Cohort (n = 793)</span>
+                    <span class="text-accentSage font-semibold">5.9 yrs</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-hairline rounded-full overflow-hidden">
+                    <div class="bg-accentSage h-full rounded-full" style="width: 73.75%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1">
+                    <span class="text-ink font-medium">Dropped Out Cohort (n = 407)</span>
+                    <span class="text-accentRust font-semibold">4.4 yrs</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-hairline rounded-full overflow-hidden">
+                    <div class="bg-accentRust h-full rounded-full" style="width: 55%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transit Mode Mini Table -->
+          <div>
+            <div class="font-mono text-[11px] uppercase text-inkSubtle mb-2">Dropout Rate by Commute Mode</div>
+            <div class="grid grid-cols-3 gap-2 font-mono text-xs">
+              <div class="p-3 bg-paperAlt border border-hairline rounded">
+                <div class="text-inkMuted text-[11px]">Walk</div>
+                <div class="text-base font-semibold text-accentSage mt-0.5">27.1%</div>
+              </div>
+              <div class="p-3 bg-paperAlt border border-hairline rounded">
+                <div class="text-inkMuted text-[11px]">Motorbike</div>
+                <div class="text-base font-semibold text-accentAmber mt-0.5">40.1%</div>
+              </div>
+              <div class="p-3 bg-paperAlt border border-hairline rounded">
+                <div class="text-inkMuted text-[11px]">Shared Ride</div>
+                <div class="text-base font-semibold text-accentRust mt-0.5">44.6%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. SHEET 3: SCHOOL INFO (INSTITUTIONAL BENCHMARKING) -->
+    <section id="school-section" class="py-12 border-b border-hairline">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-accentSage mb-2">
+            SECTION 04 · WORKSHEET: school_info (N = 12 HIGH SCHOOLS)
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-normal text-ink">
+            Institutional Benchmarking Across Regional Typologies
+          </h2>
+          <p class="text-sm text-inkMuted mt-2 max-w-3xl">
+            Comparing the 12 high schools across Peri-Urban (Kandal), Lowland Rice (Kampong Cham), and Migration Corridor (Banteay Meanchey) settings highlights how local poverty, overcrowding, and teacher stability interact.
+          </p>
+        </div>
+      </div>
+
+      <!-- Grid: Fig 3A (Poverty vs Dropout Bubble) + Fig 3B (Class Size Decompression & Teacher Turnover) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Fig 3A: Scatter/Bubble Plot -->
+        <div class="bg-surface border border-hairline rounded-lg p-6">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-inkSubtle">FIGURE 3A · STRUCTURAL CORRELATION</span>
+            <span class="font-mono text-[11px] text-inkMuted">Bubble Size = Avg Class Size</span>
+          </div>
+          <h3 class="font-serif text-lg font-medium text-ink mb-2">
+            Commune Poverty Index vs. School Dropout Rate (%)
+          </h3>
+          <p class="text-xs text-inkMuted mb-4 leading-relaxed">
+            Higher commune poverty strongly predicts higher dropout rates—led by <strong>BMC-HS4 (63.3%)</strong> and <strong>BMC-HS3 (59.2%, +1.28 poverty)</strong>. Conversely, <strong>BMC-HS2 (24.5%)</strong> defies regional trends via low teacher turnover (3.9%) and small classes (34).
+          </p>
+          <div class="relative w-full h-80">
+            <canvas id="schoolBubbleChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Fig 3B: Class Size Y1 vs Y3 & Teacher Turnover -->
+        <div class="bg-surface border border-hairline rounded-lg p-6">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-inkSubtle">FIGURE 3B · COHORT SHRINKAGE &amp; STAFFING</span>
+            <div class="flex gap-1 no-print">
+              <button onclick="toggleSchoolMetric('classSize')" id="btnClassSize" class="filter-btn active px-2.5 py-1 text-[11px] font-mono border border-hairline rounded">
+                Class Size (Y1→Y3)
+              </button>
+              <button onclick="toggleSchoolMetric('turnover')" id="btnTurnover" class="filter-btn px-2.5 py-1 text-[11px] font-mono border border-hairline rounded">
+                Teacher Turnover %
+              </button>
+            </div>
+          </div>
+          <h3 id="schoolBarTitle" class="font-serif text-lg font-medium text-ink mb-2">
+            Class Size Decompression: Year 1 (Grade 10) vs. Year 3 (Grade 12)
+          </h3>
+          <p id="schoolBarDesc" class="text-xs text-inkMuted mb-4 leading-relaxed">
+            Average class sizes shrink from <strong>43.3</strong> in Year 1 to <strong>40.3</strong> in Year 3—not from new classrooms, but because upper-secondary attrition thins out Grade 11 and 12 cohorts.
+          </p>
+          <div class="relative w-full h-80">
+            <canvas id="schoolComparisonChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05. INTERACTIVE DATA EXPLORER TABLE -->
+      <div id="benchmark-table" class="bg-surface border border-hairline rounded-lg overflow-hidden">
+        <div class="p-6 border-b border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-widest text-inkSubtle mb-1">
+              TABLE 1 · COMPLETE INSTITUTIONAL BENCHMARKING MATRIX (ALL 12 SCHOOLS)
+            </div>
+            <h3 class="font-serif text-xl font-medium text-ink">
+              School-Level Infrastructure, Staffing, Attendance &amp; Academic Outcomes
+            </h3>
+          </div>
+
+          <!-- Search & Setting Filter -->
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <select id="settingFilter" onchange="renderSchoolTable()" class="px-3 py-1.5 text-xs font-mono bg-paper border border-hairline rounded-md text-ink focus:outline-none focus:border-ink">
+              <option value="ALL">All Typologies (12)</option>
+              <option value="Migration Corridor">Migration Corridor (4)</option>
+              <option value="Lowland Rice">Lowland Rice (4)</option>
+              <option value="Peri-Urban">Peri-Urban (4)</option>
+            </select>
+            <input type="text" id="schoolSearch" oninput="renderSchoolTable()" placeholder="Search code or province..." class="px-3 py-1.5 text-xs font-mono bg-paper border border-hairline rounded-md text-ink placeholder:text-inkSubtle focus:outline-none focus:border-ink w-48" />
+          </div>
+        </div>
+
+        <!-- Responsive Table Wrapper -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-paperAlt border-b border-hairline font-mono text-[11px] uppercase tracking-wider text-inkMuted select-none">
+                <th class="py-3.5 px-4 cursor-pointer hover:text-ink" onclick="sortTable('code')">School Code ↕</th>
+                <th class="py-3.5 px-4 cursor-pointer hover:text-ink" onclick="sortTable('province')">Province &amp; Typology ↕</th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-ink" onclick="sortTable('poverty')">Poverty Idx ↕</th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-ink" onclick="sortTable('classY1')">Class Size (Y1→Y3) ↕</th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-ink" onclick="sortTable('turnover')">Avg Turnover ↕</th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-ink" onclick="sortTable('absent')">Absenteeism ↕</th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-ink" onclick="sortTable('dropout')">Dropout Rate ↕</th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-ink" onclick="sortTable('math')">Avg Math ↕</th>
+              </tr>
+            </thead>
+            <tbody id="schoolTableBody" class="divide-y divide-hairline font-mono text-xs">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+        <div class="px-6 py-3 bg-paperAlt/60 border-t border-hairline flex flex-wrap justify-between items-center gap-2 font-mono text-[11px] text-inkSubtle">
+          <span>Click any column header to sort · Poverty Index: positive values indicate higher commune deprivation</span>
+          <span id="tableCountLabel">Showing 12 of 12 schools</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDITORIAL FOOTNOTES & POLICY IMPLICATIONS -->
+    <footer class="pt-10 pb-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-hairline">
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-widest text-inkSubtle mb-2">
+            POLICY INTERVENTION I
+          </div>
+          <h4 class="font-serif text-base font-medium text-ink mb-1.5">
+            Seasonal Harvest Attendance Triggers
+          </h4>
+          <p class="text-xs text-inkMuted leading-relaxed">
+            Deploy targeted conditional cash/food stipends and flexible catch-up modules between November and January in Banteay Meanchey and Kampong Cham before absences cross the 6-day attrition threshold.
+          </p>
+        </div>
+
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-widest text-inkSubtle mb-2">
+            POLICY INTERVENTION II
+          </div>
+          <h4 class="font-serif text-base font-medium text-ink mb-1.5">
+            Remote Commute &amp; Migrant Guardian Support
+          </h4>
+          <p class="text-xs text-inkMuted leading-relaxed">
+            Prioritize bicycle/transit subsidies for students living &gt;5 km from campus (especially &gt;10 km, where attrition hits 59.0%) and assign faculty mentors to the 292 students with migrant parents.
+          </p>
+        </div>
+
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-widest text-inkSubtle mb-2">
+            POLICY INTERVENTION III
+          </div>
+          <h4 class="font-serif text-base font-medium text-ink mb-1.5">
+            Teacher Retention in High-Strain Schools
+          </h4>
+          <p class="text-xs text-inkMuted leading-relaxed">
+            Replicate BMC-HS2’s staffing stability (3.9% turnover) in high-attrition campuses like BMC-HS4 (20.1% turnover, 54 students/class) through hardship allowances and class-size decompression.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px] text-inkSubtle">
+        <div>
+          LONGITUDINAL EDUCATION &amp; STUDENT ATTRITION REPORT · GRADES 10–12 (2022–2025) · SOURCE: <span class="text-ink">data-descriptive-stats-report.xlsx</span>
+        </div>
+        <div>
+          EDITORIAL RESEARCH EDITION · N = 1,200 STUDENTS / 28,930 PANEL OBS
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Toast Notification for Copy Citation -->
+  <div id="toastMsg" class="fixed bottom-5 right-5 z-50 hidden bg-ink text-paper font-mono text-xs px-4 py-3 rounded-md shadow-lg border border-hairlineStrong">
+    Citation copied to clipboard.
+  </div>
+
+  <!-- Interactive Charting & Data Logic -->
+  <script>
+    // Global Chart.js Styling Defaults (Thinking Machines Editorial Palette)
+    Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+    Chart.defaults.color = '#575651';
+    Chart.defaults.borderColor = '#E5E3DC';
+
+    const PALETTE = {
+      rust: '#B84A39',
+      blue: '#2B547E',
+      sage: '#2E6B52',
+      amber: '#C47E22',
+      plum: '#6E497A',
+      slate: '#686761',
+      ink: '#171715',
+      grid: '#ECEAE3'
+    };
+
+    // =========================================================================
+    // 1. DATASET DEFINITIONS (Exact metrics from all 3 sheets)
+    // =========================================================================
+
+    // Sheet 1: panel
+    const MONTHS = ['Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'];
+    const SEASONAL_ABSENT_DATA = {
+      ALL: [13.1, 12.6, 13.2, 9.2, 8.6, 11.1, 7.9, 7.5, 7.1, 8.9],
+      BMC: [17.9, 17.2, 18.0, 12.2, 10.6, 14.3, 10.4, 10.4, 9.7, 12.4],
+      KPC: [15.5, 14.5, 15.8, 11.2, 10.7, 13.0, 9.4, 8.6, 8.3, 10.0],
+      KDL: [6.5, 6.7, 6.8, 4.6, 4.8, 5.8, 4.1, 3.8, 4.1, 4.9]
+    };
+
+    const SURVIVAL_MONTHS = Array.from({ length: 30 }, (_, i) => `M${i + 1}`);
+    const SURVIVAL_DATA = {
+      BMC: [97.5, 94.2, 90.8, 87.5, 85.1, 83.0, 81.2, 79.4, 78.1, 77.4, 74.5, 72.6, 69.8, 67.7, 66.8, 65.8, 64.6, 63.9, 63.5, 62.8, 60.4, 58.3, 56.6, 55.6, 54.4, 53.7, 53.1, 52.4, 51.9, 51.9],
+      KPC: [98.0, 95.6, 93.1, 90.5, 87.4, 86.6, 85.8, 85.0, 84.4, 84.1, 82.4, 80.7, 79.1, 77.5, 75.9, 75.5, 74.1, 73.2, 72.9, 72.8, 71.7, 70.6, 69.2, 68.4, 67.6, 65.3, 64.1, 63.4, 63.1, 62.9],
+      KDL: [99.5, 98.8, 98.1, 98.0, 96.5, 95.9, 95.5, 95.1, 94.9, 94.6, 94.1, 93.9, 93.8, 93.6, 93.3, 92.8, 92.3, 91.9, 91.6, 91.4, 90.5, 89.6, 88.6, 87.6, 86.6, 86.1, 85.6, 85.5, 85.1, 84.8]
+    };
+
+    // Sheet 3: school_info (All 12 schools)
+    const SCHOOLS_DATA = [
+      { code: 'BMC-HS4', province: 'Banteay Meanchey', setting: 'Migration Corridor', poverty: 0.42, classY1: 54, classY3: 53, classAvg: 54.0, turnover: 20.1, absent: 14.9, dropout: 63.3, math: 45.8 },
+      { code: 'BMC-HS3', province: 'Banteay Meanchey', setting: 'Migration Corridor', poverty: 1.28, classY1: 40, classY3: 34, classAvg: 39.3, turnover: 13.7, absent: 15.5, dropout: 59.2, math: 45.1 },
+      { code: 'BMC-HS1', province: 'Banteay Meanchey', setting: 'Migration Corridor', poverty: 0.47, classY1: 40, classY3: 41, classAvg: 40.7, turnover: 12.4, absent: 13.1, dropout: 45.7, math: 44.3 },
+      { code: 'KPC-HS2', province: 'Kampong Cham', setting: 'Lowland Rice', poverty: -0.17, classY1: 49, classY3: 43, classAvg: 46.3, turnover: 15.8, absent: 11.0, dropout: 42.5, math: 43.3 },
+      { code: 'KPC-HS4', province: 'Kampong Cham', setting: 'Lowland Rice', poverty: -0.08, classY1: 47, classY3: 45, classAvg: 46.0, turnover: 10.4, absent: 12.4, dropout: 41.8, math: 42.2 },
+      { code: 'KPC-HS3', province: 'Kampong Cham', setting: 'Lowland Rice', poverty: 0.40, classY1: 49, classY3: 42, classAvg: 45.0, turnover: 12.4, absent: 11.6, dropout: 35.6, math: 43.5 },
+      { code: 'KPC-HS1', province: 'Kampong Cham', setting: 'Lowland Rice', poverty: 0.34, classY1: 39, classY3: 38, classAvg: 38.7, turnover: 10.1, absent: 12.2, dropout: 30.2, math: 45.8 },
+      { code: 'KDL-HS3', province: 'Kandal', setting: 'Peri-Urban', poverty: -0.83, classY1: 48, classY3: 43, classAvg: 44.7, turnover: 19.2, absent: 6.5, dropout: 26.3, math: 46.1 },
+      { code: 'BMC-HS2', province: 'Banteay Meanchey', setting: 'Migration Corridor', poverty: -0.08, classY1: 36, classY3: 34, classAvg: 34.0, turnover: 3.9, absent: 11.4, dropout: 24.5, math: 43.6 },
+      { code: 'KDL-HS2', province: 'Kandal', setting: 'Peri-Urban', poverty: -0.83, classY1: 47, classY3: 41, classAvg: 45.0, turnover: 15.1, absent: 5.7, dropout: 17.6, math: 44.8 },
+      { code: 'KDL-HS1', province: 'Kandal', setting: 'Peri-Urban', poverty: -1.85, classY1: 35, classY3: 34, classAvg: 34.3, turnover: 0.9, absent: 4.4, dropout: 8.5, math: 44.9 },
+      { code: 'KDL-HS4', province: 'Kandal', setting: 'Peri-Urban', poverty: -1.17, classY1: 36, classY3: 35, classAvg: 36.0, turnover: 5.7, absent: 4.4, dropout: 8.2, math: 45.0 }
+    ];
+
+    // Custom Plugin: Shaded Harvest Window (Nov-Jan) on Fig 1A
+    const harvestZonePlugin = {
+      id: 'harvestZone',
+      beforeDatasetsDraw(chart) {
+        if (chart.canvas.id !== 'seasonalAbsentChart') return;
+        const { ctx, chartArea: { top, bottom }, scales: { x } } = chart;
+        const startX = x.getPixelForValue(0);
+        const endX = x.getPixelForValue(2) + (x.getPixelForValue(1) - x.getPixelForValue(0)) * 0.35;
+        ctx.save();
+        ctx.fillStyle = 'rgba(196, 126, 34, 0.09)';
+        ctx.fillRect(startX, top, endX - startX, bottom - top);
+        ctx.restore();
+      }
+    };
+
+    // Custom Plugin: Grade Boundaries on Fig 1B
+    const gradeDividerPlugin = {
+      id: 'gradeDivider',
+      beforeDatasetsDraw(chart) {
+        if (chart.canvas.id !== 'survivalTrajectoryChart') return;
+        const { ctx, chartArea: { top, bottom }, scales: { x } } = chart;
+        ctx.save();
+        ctx.strokeStyle = '#D0CDC4';
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1;
+        [9, 19].forEach(idx => {
+          const xPos = x.getPixelForValue(idx);
+          ctx.beginPath();
+          ctx.moveTo(xPos, top);
+          ctx.lineTo(xPos, bottom);
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+    };
+
+    Chart.register(harvestZonePlugin, gradeDividerPlugin);
+
+    // =========================================================================
+    // 2. INITIALIZE CHARTS
+    // =========================================================================
+    let seasonalChart, survivalChart, schoolCompChart;
+
+    function initCharts() {
+      // Fig 1A: Seasonal Absenteeism
+      const ctx1A = document.getElementById('seasonalAbsentChart').getContext('2d');
+      seasonalChart = new Chart(ctx1A, {
+        type: 'line',
+        data: {
+          labels: MONTHS,
+          datasets: [
+            {
+              label: 'Banteay Meanchey',
+              data: SEASONAL_ABSENT_DATA.BMC,
+              borderColor: PALETTE.rust,
+              backgroundColor: PALETTE.rust,
+              borderWidth: 2.2,
+              pointRadius: 3.5,
+              tension: 0.25
+            },
+            {
+              label: 'Kampong Cham',
+              data: SEASONAL_ABSENT_DATA.KPC,
+              borderColor: PALETTE.plum,
+              backgroundColor: PALETTE.plum,
+              borderWidth: 2.2,
+              pointRadius: 3.5,
+              tension: 0.25
+            },
+            {
+              label: 'Kandal',
+              data: SEASONAL_ABSENT_DATA.KDL,
+              borderColor: PALETTE.sage,
+              backgroundColor: PALETTE.sage,
+              borderWidth: 2.2,
+              pointRadius: 3.5,
+              tension: 0.25
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, usePointStyle: true, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}%`
+              }
+            }
+          },
+          scales: {
+            y: {
+              min: 0,
+              max: 20,
+              grid: { color: PALETTE.grid },
+              ticks: { callback: v => v + '%', font: { family: 'JetBrains Mono', size: 10 } }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: 'JetBrains Mono', size: 10 } }
+            }
+          }
+        }
+      });
+
+      // Fig 1B: 30-Month Cohort Survival
+      const ctx1B = document.getElementById('survivalTrajectoryChart').getContext('2d');
+      survivalChart = new Chart(ctx1B, {
+        type: 'line',
+        data: {
+          labels: SURVIVAL_MONTHS,
+          datasets: [
+            {
+              label: 'Kandal (84.8% retained)',
+              data: SURVIVAL_DATA.KDL,
+              borderColor: PALETTE.sage,
+              borderWidth: 2.4,
+              pointRadius: 0,
+              pointHoverRadius: 4,
+              tension: 0.2
+            },
+            {
+              label: 'Kampong Cham (62.9% retained)',
+              data: SURVIVAL_DATA.KPC,
+              borderColor: PALETTE.plum,
+              borderWidth: 2.4,
+              pointRadius: 0,
+              pointHoverRadius: 4,
+              tension: 0.2
+            },
+            {
+              label: 'Banteay Meanchey (51.9% retained)',
+              data: SURVIVAL_DATA.BMC,
+              borderColor: PALETTE.rust,
+              borderWidth: 2.4,
+              pointRadius: 0,
+              pointHoverRadius: 4,
+              tension: 0.2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, usePointStyle: true, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                title: items => {
+                  const idx = items[0].dataIndex + 1;
+                  const grade = idx <= 10 ? 'Grade 10' : idx <= 20 ? 'Grade 11' : 'Grade 12';
+                  return `Month ${idx} (${grade})`;
+                },
+                label: ctx => `${ctx.dataset.label.split(' (')[0]}: ${ctx.parsed.y.toFixed(1)}% active`
+              }
+            }
+          },
+          scales: {
+            y: {
+              min: 45,
+              max: 100,
+              grid: { color: PALETTE.grid },
+              ticks: { callback: v => v + '%', font: { family: 'JetBrains Mono', size: 10 } }
+            },
+            x: {
+              grid: { display: false },
+              ticks: {
+                maxTicksLimit: 10,
+                font: { family: 'JetBrains Mono', size: 10 }
+              }
+            }
+          }
+        }
+      });
+
+      // Fig 1C: Subject Score & Absenteeism Penalty
+      const ctx1C = document.getElementById('absentPenaltyChart').getContext('2d');
+      new Chart(ctx1C, {
+        type: 'bar',
+        data: {
+          labels: ['0 Days (Perfect)', '1–2 Days (Low)', '3–5 Days (Moderate)', '6+ Days (Chronic)'],
+          datasets: [
+            {
+              label: 'Khmer (Mean: 51.6)',
+              data: [53.9, 51.1, 49.4, 46.4],
+              backgroundColor: PALETTE.blue,
+              borderRadius: 3
+            },
+            {
+              label: 'Math (Mean: 44.6)',
+              data: [47.2, 43.9, 42.1, 38.8],
+              backgroundColor: PALETTE.sage,
+              borderRadius: 3
+            },
+            {
+              label: 'English (Mean: 41.5)',
+              data: [43.9, 41.0, 39.3, 36.1],
+              backgroundColor: PALETTE.amber,
+              borderRadius: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.dataset.label.split(' (')[0]}: ${ctx.parsed.y.toFixed(1)} pts`
+              }
+            }
+          },
+          scales: {
+            y: {
+              min: 0,
+              max: 65,
+              grid: { color: PALETTE.grid },
+              ticks: { font: { family: 'JetBrains Mono', size: 10 } }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: 'JetBrains Mono', size: 11 } }
+            }
+          }
+        }
+      });
+
+      // Fig 2A: Household Risk Factor Horizontal Bar
+      const ctx2A = document.getElementById('householdRiskChart').getContext('2d');
+      new Chart(ctx2A, {
+        type: 'bar',
+        data: {
+          labels: [
+            'Migrant Parent: Yes (n=292)',
+            'Migrant Parent: No (n=908)',
+            'Commute: Shared Ride',
+            'Commute: Walk (<3km)',
+            'Phone Access: None (n=118)',
+            'Phone Access: Own',
+            'Gender: Female',
+            'Gender: Male'
+          ],
+          datasets: [{
+            label: 'Dropout Rate (%)',
+            data: [55.5, 27.0, 44.6, 27.1, 42.4, 31.2, 35.2, 32.5],
+            backgroundColor: [
+              PALETTE.rust, PALETTE.slate,
+              PALETTE.amber, PALETTE.slate,
+              PALETTE.rust, PALETTE.slate,
+              PALETTE.plum, PALETTE.slate
+            ],
+            borderRadius: 3,
+            barThickness: 18
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => `Dropout Rate: ${ctx.parsed.x.toFixed(1)}%`
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: 0,
+              max: 65,
+              grid: { color: PALETTE.grid },
+              ticks: { callback: v => v + '%', font: { family: 'JetBrains Mono', size: 10 } }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: { size: 11 } }
+            }
+          }
+        }
+      });
+
+      // Fig 2B: Commute Distance Cliff
+      const ctx2B = document.getElementById('distanceCliffChart').getContext('2d');
+      new Chart(ctx2B, {
+        type: 'bar',
+        data: {
+          labels: ['< 2 km (n=491)', '2–5 km (n=337)', '5–10 km (n=228)', '> 10 km (n=144)'],
+          datasets: [
+            {
+              type: 'line',
+              label: 'Attrition Trend',
+              data: [25.7, 32.3, 38.2, 59.0],
+              borderColor: PALETTE.ink,
+              backgroundColor: PALETTE.ink,
+              borderWidth: 2,
+              pointRadius: 4,
+              tension: 0.15
+            },
+            {
+              type: 'bar',
+              label: 'Dropout Rate (%)',
+              data: [25.7, 32.3, 38.2, 59.0],
+              backgroundColor: [PALETTE.blue, '#5A86B0', PALETTE.amber, PALETTE.rust],
+              borderRadius: 4,
+              barPercentage: 0.55
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => `Dropout Rate: ${ctx.parsed.y.toFixed(1)}%`
+              }
+            }
+          },
+          scales: {
+            y: {
+              min: 0,
+              max: 70,
+              grid: { color: PALETTE.grid },
+              ticks: { callback: v => v + '%', font: { family: 'JetBrains Mono', size: 10 } }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: 'JetBrains Mono', size: 10.5 } }
+            }
+          }
+        }
+      });
+
+      // Fig 2C: Household Livelihood Stacked Bar
+      const ctx2C = document.getElementById('livelihoodChart').getContext('2d');
+      new Chart(ctx2C, {
+        type: 'bar',
+        data: {
+          labels: [
+            'Casual Labour (39.9% drop)',
+            'Fishing (39.6% drop)',
+            'Rice Farming (36.8% drop)',
+            'Small Business (27.4% drop)',
+            'Salaried (24.0% drop)'
+          ],
+          datasets: [
+            {
+              label: 'Retained (n = 793)',
+              data: [200, 29, 246, 191, 127],
+              backgroundColor: PALETTE.sage,
+              borderRadius: 2
+            },
+            {
+              label: 'Dropped Out (n = 407)',
+              data: [133, 19, 143, 72, 40],
+              backgroundColor: PALETTE.rust,
+              borderRadius: 2
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.dataset.label.split(' (')[0]}: ${ctx.parsed.x} students`
+              }
+            }
+          },
+          scales: {
+            x: {
+              stacked: true,
+              grid: { color: PALETTE.grid },
+              ticks: { font: { family: 'JetBrains Mono', size: 10 } }
+            },
+            y: {
+              stacked: true,
+              grid: { display: false },
+              ticks: { font: { size: 11 } }
+            }
+          }
+        }
+      });
+
+      // Fig 3A: School Poverty vs Dropout Scatter/Bubble
+      const ctx3A = document.getElementById('schoolBubbleChart').getContext('2d');
+      const mapBubble = s => ({ x: s.poverty, y: s.dropout, r: Math.max(7, (s.classAvg - 25) * 0.65), school: s });
+
+      new Chart(ctx3A, {
+        type: 'bubble',
+        data: {
+          datasets: [
+            {
+              label: 'Migration Corridor (Banteay Meanchey)',
+              data: SCHOOLS_DATA.filter(s => s.setting === 'Migration Corridor').map(mapBubble),
+              backgroundColor: 'rgba(184, 74, 57, 0.78)',
+              borderColor: PALETTE.rust,
+              borderWidth: 1.5
+            },
+            {
+              label: 'Lowland Rice (Kampong Cham)',
+              data: SCHOOLS_DATA.filter(s => s.setting === 'Lowland Rice').map(mapBubble),
+              backgroundColor: 'rgba(110, 73, 122, 0.78)',
+              borderColor: PALETTE.plum,
+              borderWidth: 1.5
+            },
+            {
+              label: 'Peri-Urban (Kandal)',
+              data: SCHOOLS_DATA.filter(s => s.setting === 'Peri-Urban').map(mapBubble),
+              backgroundColor: 'rgba(46, 107, 82, 0.78)',
+              borderColor: PALETTE.sage,
+              borderWidth: 1.5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 10, usePointStyle: true, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => {
+                  const s = ctx.raw.school;
+                  return `${s.code}: Dropout ${s.dropout}% | Poverty ${s.poverty > 0 ? '+' : ''}${s.poverty} | Avg Class ${s.classAvg}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: -2.1,
+              max: 1.6,
+              title: { display: true, text: 'Commune Poverty Index (Higher = More Deprived)', font: { size: 11 } },
+              grid: { color: PALETTE.grid },
+              ticks: { font: { family: 'JetBrains Mono', size: 10 } }
+            },
+            y: {
+              min: 0,
+              max: 72,
+              title: { display: true, text: 'School Dropout Rate (%)', font: { size: 11 } },
+              grid: { color: PALETTE.grid },
+              ticks: { callback: v => v + '%', font: { family: 'JetBrains Mono', size: 10 } }
+            }
+          }
+        }
+      });
+
+      // Fig 3B: School Class Size vs Turnover Toggle Chart
+      renderSchoolCompChart('classSize');
+    }
+
+    function renderSchoolCompChart(mode) {
+      const ctx3B = document.getElementById('schoolComparisonChart').getContext('2d');
+      if (schoolCompChart) schoolCompChart.destroy();
+
+      const labels = SCHOOLS_DATA.map(s => s.code);
+
+      if (mode === 'classSize') {
+        document.getElementById('schoolBarTitle').textContent = 'Class Size Decompression: Year 1 (Grade 10) vs. Year 3 (Grade 12)';
+        document.getElementById('schoolBarDesc').innerHTML = 'Average class sizes shrink from <strong>43.3</strong> in Year 1 to <strong>40.3</strong> in Year 3—not from new classrooms, but because upper-secondary attrition thins out Grade 11 and 12 cohorts.';
+
+        schoolCompChart = new Chart(ctx3B, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Year 1 Class Size (2022–23)',
+                data: SCHOOLS_DATA.map(s => s.classY1),
+                backgroundColor: PALETTE.rust,
+                borderRadius: 2
+              },
+              {
+                label: 'Year 3 Class Size (2024–25)',
+                data: SCHOOLS_DATA.map(s => s.classY3),
+                backgroundColor: PALETTE.sage,
+                borderRadius: 2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } }
+            },
+            scales: {
+              y: {
+                min: 25,
+                max: 60,
+                grid: { color: PALETTE.grid },
+                ticks: { font: { family: 'JetBrains Mono', size: 10 } }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { font: { family: 'JetBrains Mono', size: 9.5 } }
+              }
+            }
+          }
+        });
+      } else {
+        document.getElementById('schoolBarTitle').textContent = '3-Year Average Teacher Turnover Rate (%) Ranked by Dropout';
+        document.getElementById('schoolBarDesc').innerHTML = 'High-attrition campuses suffer acute staffing instability: <strong>BMC-HS4 averages 20.1% turnover</strong> (peaking at 27.2% in Year 3), whereas stable <strong>KDL-HS1 averages just 0.9%</strong>.';
+
+        schoolCompChart = new Chart(ctx3B, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Avg Teacher Turnover (%)',
+                data: SCHOOLS_DATA.map(s => s.turnover),
+                backgroundColor: SCHOOLS_DATA.map(s => s.turnover >= 15 ? PALETTE.rust : s.turnover >= 10 ? PALETTE.amber : PALETTE.blue),
+                borderRadius: 3
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctx => `Avg Turnover: ${ctx.parsed.y.toFixed(1)}%`
+                }
+              }
+            },
+            scales: {
+              y: {
+                min: 0,
+                max: 25,
+                grid: { color: PALETTE.grid },
+                ticks: { callback: v => v + '%', font: { family: 'JetBrains Mono', size: 10 } }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { font: { family: 'JetBrains Mono', size: 9.5 } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // 3. INTERACTIVE FILTER & TABLE CONTROLS
+    // =========================================================================
+    function updatePanelProvince(prov) {
+      // Update button styles
+      document.querySelectorAll('[data-prov]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-prov') === prov);
+      });
+
+      // Update Seasonal Chart
+      if (prov === 'ALL') {
+        seasonalChart.data.datasets[0].hidden = false;
+        seasonalChart.data.datasets[1].hidden = false;
+        seasonalChart.data.datasets[2].hidden = false;
+
+        survivalChart.data.datasets[0].hidden = false;
+        survivalChart.data.datasets[1].hidden = false;
+        survivalChart.data.datasets[2].hidden = false;
+      } else {
+        seasonalChart.data.datasets[0].hidden = prov !== 'BMC';
+        seasonalChart.data.datasets[1].hidden = prov !== 'KPC';
+        seasonalChart.data.datasets[2].hidden = prov !== 'KDL';
+
+        survivalChart.data.datasets[0].hidden = prov !== 'KDL';
+        survivalChart.data.datasets[1].hidden = prov !== 'KPC';
+        survivalChart.data.datasets[2].hidden = prov !== 'BMC';
+      }
+      seasonalChart.update();
+      survivalChart.update();
+    }
+
+    function toggleSchoolMetric(mode) {
+      document.getElementById('btnClassSize').classList.toggle('active', mode === 'classSize');
+      document.getElementById('btnTurnover').classList.toggle('active', mode === 'turnover');
+      renderSchoolCompChart(mode);
+    }
+
+    // Sortable & Filterable Table State
+    let currentSortKey = 'dropout';
+    let currentSortAsc = false;
+
+    function sortTable(key) {
+      if (currentSortKey === key) {
+        currentSortAsc = !currentSortAsc;
+      } else {
+        currentSortKey = key;
+        currentSortAsc = key === 'code' || key === 'province';
+      }
+      renderSchoolTable();
+    }
+
+    function renderSchoolTable() {
+      const settingVal = document.getElementById('settingFilter').value;
+      const searchVal = document.getElementById('schoolSearch').value.toLowerCase().trim();
+
+      let filtered = SCHOOLS_DATA.filter(s => {
+        const matchesSetting = settingVal === 'ALL' || s.setting === settingVal;
+        const matchesSearch = !searchVal ||
+          s.code.toLowerCase().includes(searchVal) ||
+          s.province.toLowerCase().includes(searchVal) ||
+          s.setting.toLowerCase().includes(searchVal);
+        return matchesSetting && matchesSearch;
+      });
+
+      filtered.sort((a, b) => {
+        let valA = a[currentSortKey];
+        let valB = b[currentSortKey];
+        if (typeof valA === 'string') {
+          return currentSortAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
+        }
+        return currentSortAsc ? valA - valB : valB - valA;
+      });
+
+      const tbody = document.getElementById('schoolTableBody');
+      tbody.innerHTML = filtered.map(s => {
+        const badgeColor = s.setting === 'Migration Corridor'
+          ? 'bg-red-50 text-accentRust border-red-200'
+          : s.setting === 'Lowland Rice'
+            ? 'bg-purple-50 text-accentPlum border-purple-200'
+            : 'bg-emerald-50 text-accentSage border-emerald-200';
+
+        const dropoutColor = s.dropout >= 45
+          ? 'text-accentRust font-semibold'
+          : s.dropout >= 30
+            ? 'text-accentAmber font-semibold'
+            : 'text-accentSage font-semibold';
+
+        return `
+          <tr class="hover:bg-paperAlt/60 transition-colors">
+            <td class="py-3 px-4 font-semibold text-ink">${s.code}</td>
+            <td class="py-3 px-4">
+              <div class="text-ink font-sans font-medium">${s.province}</div>
+              <span class="inline-block mt-0.5 text-[10px] px-1.5 py-0.2 rounded border ${badgeColor}">${s.setting}</span>
+            </td>
+            <td class="py-3 px-4 text-right ${s.poverty > 0 ? 'text-accentRust' : 'text-accentSage'}">
+              ${s.poverty > 0 ? '+' : ''}${s.poverty.toFixed(2)}
+            </td>
+            <td class="py-3 px-4 text-right text-inkMuted">${s.classY1} → ${s.classY3}</td>
+            <td class="py-3 px-4 text-right text-ink">${s.turnover.toFixed(1)}%</td>
+            <td class="py-3 px-4 text-right text-ink">${s.absent.toFixed(1)}%</td>
+            <td class="py-3 px-4 text-right ${dropoutColor}">${s.dropout.toFixed(1)}%</td>
+            <td class="py-3 px-4 text-right text-inkMuted">${s.math.toFixed(1)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('tableCountLabel').textContent = `Showing ${filtered.length} of ${SCHOOLS_DATA.length} schools`;
+    }
+
+    // Copy Citation Helper (Uses textarea fallback for iframe compatibility)
+    function copyCitation() {
+      const citationText = 'Cambodia Upper-Secondary Longitudinal Education Study (2025). Longitudinal Education & Student Attrition Report (Grades 10–12, 2022–2025). Dataset: data-descriptive-stats-report.xlsx (N=1,200 students, 12 high schools, 28,930 monthly observations).';
+      const el = document.createElement('textarea');
+      el.value = citationText;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+
+      const toast = document.getElementById('toastMsg');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    // Boot on load
+    window.addEventListener('DOMContentLoaded', () => {
+      initCharts();
+      renderSchoolTable();
+    });
+  </script>
+</body>
+</html>
